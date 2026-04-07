@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Damayanti — Frontend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --bg:      #1C2221;
+  --bg2:     #222B29;
+  --bg3:     #28322F;
+  --surface: #2F3B38;
+  --accent:  #8FBB9E;
+  --accent2: #6FA382;
+  --gold:    #C9A96E;
+  --text:    #E8EDE9;
+  --text2:   #9AADA3;
+  --text3:   #5E736B;
+  --border:  rgba(143,187,158,0.12);
+  --border2: rgba(143,187,158,0.22);
+}
+html { scroll-behavior:smooth; }
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1.1rem 3rem; display:flex; align-items:center; justify-content:space-between; background:rgba(28,34,33,0.92); backdrop-filter:blur(14px); border-bottom:0.5px solid var(--border); }
+.nav-logo { font-family:'DM Serif Display',serif; font-size:1.2rem; color:var(--accent); }
+.nav-links { display:flex; gap:1.75rem; list-style:none; }
+.nav-links a { font-size:0.82rem; color:var(--text2); text-decoration:none; letter-spacing:0.03em; transition:color 0.2s; }
+.nav-links a:hover { color:var(--text); }
+
+/* HERO */
+.hero-wrap { border-bottom:0.5px solid var(--border); padding-top:5.5rem; }
+.hero-inner { max-width:960px; margin:0 auto; padding:2.5rem 3rem 0; display:grid; grid-template-columns:1fr auto; gap:4rem; align-items:center; }
+.hero-top { display:flex; align-items:center; gap:1.25rem; margin-bottom:1.75rem; }
+.hero-status { display:inline-flex; align-items:center; gap:0.5rem; padding:0.35rem 0.9rem; background:rgba(143,187,158,0.1); border:0.5px solid var(--border2); border-radius:999px; font-size:0.75rem; color:var(--accent); letter-spacing:0.06em; }
+.hero-status::before { content:''; width:6px; height:6px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.hero-eyebrow { font-size:0.8rem; color:var(--text3); letter-spacing:0.1em; text-transform:uppercase; }
+.hero-name { font-family:'DM Serif Display',serif; font-size:clamp(3rem,7vw,5.25rem); line-height:1.0; letter-spacing:-0.025em; color:var(--text); margin-bottom:1.25rem; }
+.hero-name em { font-style:italic; color:var(--accent); }
+.hero-tagline { font-size:0.975rem; font-weight:300; color:var(--text2); line-height:1.65; max-width:420px; margin-bottom:2rem; }
+.hero-cta { display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; }
+.btn-primary { display:inline-flex; align-items:center; gap:0.5rem; padding:0.75rem 1.6rem; background:var(--accent); color:var(--bg); font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500; border:none; cursor:pointer; letter-spacing:0.02em; transition:background 0.2s,transform 0.15s; text-decoration:none; border-radius:2px; }
+.btn-primary:hover { background:var(--accent2); transform:translateY(-1px); }
+.btn-cv { display:inline-flex; align-items:center; gap:0.45rem; padding:0.75rem 1.4rem; background:transparent; border:0.5px solid var(--border2); color:var(--text2); font-family:'DM Sans',sans-serif; font-size:0.85rem; cursor:pointer; letter-spacing:0.02em; border-radius:2px; transition:border-color 0.2s,color 0.2s,background 0.2s; text-decoration:none; }
+.btn-cv:hover { border-color:var(--accent); color:var(--accent); background:rgba(143,187,158,0.06); }
+.btn-ghost { font-size:0.85rem; color:var(--text2); text-decoration:none; border-bottom:0.5px solid var(--text3); padding-bottom:2px; transition:color 0.2s,border-color 0.2s; cursor:pointer; }
+.btn-ghost:hover { color:var(--text); border-color:var(--text2); }
+
+/* HERO PHOTO */
+.hero-photo-wrap { display:flex; flex-direction:column; align-items:center; gap:1rem; padding-bottom:2.5rem; }
+.hero-photo { width:220px; height:220px; border-radius:16px; overflow:hidden; background:var(--bg3); flex-shrink:0; box-shadow:0 10px 25px rgba(0,0,0,0.2); }
+.hero-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.hero-photo-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.5rem; color:var(--text3); }
+.hero-photo-placeholder svg { width:40px; height:40px; opacity:0.35; }
+.hero-photo-placeholder span { font-size:0.68rem; letter-spacing:0.07em; text-transform:uppercase; opacity:0.45; }
+.hero-photo-socials { display:flex; gap:0.75rem; }
+.photo-social { width:40px; height:40px; border-radius:50%; background:#2e3f3a; display:flex; align-items:center; justify-content:center; text-decoration:none; transition:background 0.2s; }
+.photo-social:hover { background:var(--surface); }
+.photo-social svg { width:18px; height:18px; }
+
+/* STATS STRIP */
+.hero-stats-wrap { max-width:960px; margin:0 auto; padding:0 3rem; }
+.hero-stats { display:flex; border-top:0.5px solid var(--border); flex-wrap:wrap; }
+.stat-item { padding:1.25rem 2.5rem 1.25rem 0; margin-right:2.5rem; border-right:0.5px solid var(--border); }
+.stat-item:last-child { border-right:none; margin-right:0; }
+.stat-num { font-family:'DM Serif Display',serif; font-size:1.75rem; line-height:1; color:var(--accent); font-style:italic; }
+.stat-label { font-size:0.72rem; color:var(--text3); letter-spacing:0.06em; text-transform:uppercase; margin-top:0.2rem; }
+
+/* SECTION */
+section { padding:5.5rem 3rem; }
+.section-inner { max-width:960px; margin:0 auto; }
+.section-header { margin-bottom:3rem; }
+.section-label { font-size:0.72rem; color:var(--accent); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.6rem; display:flex; align-items:center; gap:0.6rem; }
+.section-label::before { content:''; width:1.5rem; height:0.5px; background:var(--accent); }
+.section-title { font-family:'DM Serif Display',serif; font-size:clamp(1.9rem,3.5vw,2.65rem); line-height:1.1; letter-spacing:-0.02em; color:var(--text); }
+.section-title em { font-style:italic; color:var(--accent); }
+
+/* ABOUT */
+.about-bg { background:var(--bg2); }
+.about-grid { display:grid; grid-template-columns:1.2fr 0.8fr; gap:4.5rem; align-items:start; }
+.about-text p { font-size:0.975rem; font-weight:300; color:var(--text2); line-height:1.8; margin-bottom:1.1rem; }
+.about-text p:last-child { margin-bottom:0; }
+.about-text strong { color:var(--text); font-weight:400; }
+.skills-grid { display:flex; flex-direction:column; gap:0.55rem; }
+.skill-item { padding:0.85rem 1.1rem; border:0.5px solid var(--border); background:var(--bg3); display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.skill-left { display:flex; flex-direction:column; gap:0.15rem; flex:1; }
+.skill-name { font-size:0.85rem; font-weight:400; color:var(--text); }
+.skill-bar { height:2px; background:rgba(143,187,158,0.12); flex:1; position:relative; margin-top:4px; }
+.skill-fill { position:absolute; top:0; left:0; height:100%; background:var(--accent); }
+.skill-pct { font-size:0.7rem; color:var(--text3); letter-spacing:0.04em; }
+
+/* TOOLS */
+.tools-categories { display:flex; flex-direction:column; gap:2.25rem; }
+.tool-category-title { font-size:0.7rem; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.9rem; }
+.tools-grid { display:flex; flex-wrap:wrap; gap:0.6rem; }
+.tool-badge { display:inline-flex; align-items:center; gap:0.5rem; padding:0.45rem 0.9rem; background:var(--bg3); border:0.5px solid var(--border); border-radius:3px; font-size:0.8rem; color:var(--text2); transition:border-color 0.2s,color 0.2s,background 0.2s; cursor:default; }
+.tool-badge:hover { border-color:var(--border2); color:var(--text); background:var(--surface); }
+.tool-badge .dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
+
+/* EXPERIENCE */
+.exp-bg { background:var(--bg2); }
+.exp-timeline { display:flex; flex-direction:column; }
+.exp-item { display:grid; grid-template-columns:150px 1fr; gap:2.5rem; padding:2rem 0; border-bottom:0.5px solid var(--border); }
+.exp-item:first-child { padding-top:0; }
+.exp-item:last-child { border-bottom:none; padding-bottom:0; }
+.exp-year { font-family:'DM Serif Display',serif; font-size:1.05rem; color:var(--accent); font-style:italic; }
+.exp-duration { font-size:0.72rem; color:var(--text3); margin-top:0.2rem; }
+.exp-badge { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.65rem; color:var(--accent); letter-spacing:0.06em; text-transform:uppercase; background:rgba(143,187,158,0.08); border:0.5px solid var(--border2); padding:0.18rem 0.55rem; border-radius:2px; margin-bottom:0.55rem; }
+.exp-role { font-size:1rem; font-weight:500; color:var(--text); margin-bottom:0.2rem; }
+.exp-company { font-size:0.85rem; color:var(--accent); margin-bottom:0.7rem; }
+.exp-company span { color:var(--text3); margin-left:0.4rem; font-size:0.78rem; }
+.exp-desc { font-size:0.875rem; font-weight:300; color:var(--text2); line-height:1.72; margin-bottom:0.9rem; }
+.exp-tags { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.exp-tag { font-size:0.7rem; color:var(--text3); border:0.5px solid var(--border); padding:0.18rem 0.5rem; background:var(--bg); border-radius:2px; }
+
+/* PROJECTS */
+.projects-grid { display:flex; flex-direction:column; gap:1px; background:var(--border); border:0.5px solid var(--border); }
+.project-card { background:var(--bg); padding:2.25rem 2.5rem; display:grid; grid-template-columns:3rem 1fr auto; gap:2rem; align-items:start; transition:background 0.25s; cursor:pointer; }
+.project-card:hover { background:var(--bg3); }
+.project-num-col { font-family:'DM Serif Display',serif; font-size:2.25rem; line-height:1; color:var(--text3); font-style:italic; padding-top:0.25rem; }
+.project-tag { display:inline-flex; padding:0.2rem 0.6rem; background:rgba(143,187,158,0.1); border:0.5px solid var(--border2); color:var(--accent); font-size:0.65rem; letter-spacing:0.07em; text-transform:uppercase; margin-bottom:0.8rem; border-radius:2px; }
+.project-title { font-family:'DM Serif Display',serif; font-size:1.45rem; line-height:1.2; color:var(--text); margin-bottom:0.6rem; }
+.project-desc { font-size:0.875rem; font-weight:300; color:var(--text2); line-height:1.65; margin-bottom:1.2rem; }
+.project-stack { display:flex; flex-wrap:wrap; gap:0.4rem; }
+.stack-tag { font-size:0.7rem; color:var(--text3); border:0.5px solid var(--border); padding:0.18rem 0.5rem; background:var(--bg2); }
+.project-links-col { display:flex; flex-direction:column; gap:0.65rem; align-items:flex-end; padding-top:0.35rem; flex-shrink:0; }
+.project-link { font-size:0.78rem; color:var(--text3); text-decoration:none; transition:color 0.2s; cursor:pointer; }
+.project-link:hover { color:var(--accent); }
+
+/* ── CERTIFICATIONS ── */
+.certs-bg { background:var(--bg2); }
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-decoration: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  background: var(--bg3);
+  transition: border-color 0.25s, transform 0.2s, background 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.cert-card:hover {
+  border-color: var(--border2);
+  background: var(--surface);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+}
+
+.cert-visual {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #1a2b27 0%, #1e3530 40%, #243a35 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cert-visual::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(143,187,158,0.07) 0%, transparent 50%),
+    radial-gradient(circle at 20% 80%, rgba(143,187,158,0.05) 0%, transparent 50%);
+}
+
+.cert-num {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.9rem;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  color: rgba(143,187,158,0.15);
+  font-style: italic;
+  line-height: 1;
+  user-select: none;
+}
+
+.cert-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(143,187,158,0.1);
+  border: 0.5px solid rgba(143,187,158,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  transition: background 0.2s, transform 0.2s;
+}
+.cert-card:hover .cert-icon {
+  background: rgba(143,187,158,0.18);
+  transform: scale(1.05);
+}
+.cert-icon svg { width: 24px; height: 24px; }
+
+.cert-open-label {
+  font-size: 0.68rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cert-card:hover .cert-open-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cert-open-label::after { content: '↗'; }
+
+.cert-arrow {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(143,187,158,0.08);
+  border: 0.5px solid rgba(143,187,158,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.cert-card:hover .cert-arrow {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.cert-info {
+  padding: 0.85rem 1rem;
+  border-top: 0.5px solid var(--border);
+}
+.cert-name {
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 0.25rem;
+}
+.cert-meta {
+  font-size: 0.7rem;
+  color: var(--text3);
+  font-weight: 300;
+}
+
+.cert-empty-badge {
+  position: absolute;
+  bottom: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.6rem;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(28,34,33,0.5);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  border: 0.5px solid var(--border);
+}
+
+/* CONTACT */
+.contact-grid-wrap { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+
+/* FOOTER */
+footer { padding:1.75rem 3rem; border-top:0.5px solid var(--border); background:var(--bg); display:flex; align-items:center; justify-content:space-between; }
+.footer-copy { font-size:0.78rem; color:var(--text3); font-weight:300; }
+.footer-socials { display:flex; gap:1.5rem; }
+.footer-socials a { font-size:0.78rem; color:var(--text3); text-decoration:none; transition:color 0.2s; }
+.footer-socials a:hover { color:var(--accent); }
+
+/* PANELS */
+body.panel-open { overflow:hidden; }
+.panel-overlay { display:none; position:fixed; inset:0; z-index:200; background:rgba(14,18,17,0.72); backdrop-filter:blur(6px); opacity:0; transition:opacity 0.3s; }
+.slide-panel { position:fixed; top:0; right:0; bottom:0; z-index:201; width:min(560px,100vw); background:var(--bg2); border-left:0.5px solid var(--border2); transform:translateX(100%); transition:transform 0.38s cubic-bezier(0.4,0,0.2,1); display:flex; flex-direction:column; overflow:hidden; }
+.panel-header { padding:1.5rem 2rem; border-bottom:0.5px solid var(--border); display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+.panel-close-btn { width:34px; height:34px; border-radius:50%; background:var(--bg3); border:0.5px solid var(--border); color:var(--text2); font-size:1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background 0.2s,color 0.2s; }
+.panel-close-btn:hover { background:var(--surface); color:var(--text); }
+.panel-body { flex:1; overflow-y:auto; padding:1.75rem 2rem; }
+.panel-footer { padding:1.1rem 2rem; border-top:0.5px solid var(--border); display:flex; gap:0.65rem; flex-shrink:0; }
+.panel-counter { text-align:center; padding:0.55rem; font-size:0.7rem; color:var(--text3); letter-spacing:0.06em; border-top:0.5px solid var(--border); flex-shrink:0; }
+.tab-nav { display:flex; border-bottom:0.5px solid var(--border); flex-shrink:0; }
+.tab-btn { flex:1; padding:0.85rem 0.5rem; background:none; border:none; font-family:'DM Sans',sans-serif; font-size:0.76rem; color:var(--text3); letter-spacing:0.04em; cursor:pointer; border-bottom:1.5px solid transparent; transition:color 0.2s; }
+.tab-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+.panel-btn-primary { flex:1; padding:0.7rem 1rem; text-align:center; background:var(--accent); color:var(--bg); font-size:0.82rem; font-weight:500; letter-spacing:0.03em; text-decoration:none; border-radius:2px; transition:background 0.2s; }
+.panel-btn-primary:hover { background:var(--accent2); }
+.panel-btn-sec { padding:0.7rem 1rem; background:var(--bg3); border:0.5px solid var(--border); color:var(--text2); font-size:0.82rem; text-decoration:none; border-radius:2px; transition:background 0.2s; cursor:pointer; font-family:'DM Sans',sans-serif; }
+.panel-btn-sec:hover { background:var(--surface); }
+
+/* FADE IN */
+.fade-in { opacity:0; transform:translateY(18px); transition:opacity 0.55s ease,transform 0.55s ease; }
+.fade-in.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-photo-wrap { display:none; }
+  .about-grid { grid-template-columns:1fr; gap:3rem; }
+  .exp-item { grid-template-columns:1fr; gap:0.5rem; }
+  .contact-grid-wrap { grid-template-columns:1fr !important; }
+  .project-card { grid-template-columns:1fr; }
+  .project-num-col { display:none; }
+  .cert-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+}
+@media(max-width:768px) {
+  nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  section { padding-left:1.5rem; padding-right:1.5rem; }
+  .hero-inner { padding:2rem 1.5rem 0; }
+  .hero-stats-wrap { padding:0 1.5rem; }
+  footer { padding:1.5rem; flex-direction:column; gap:1rem; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tania Damayanti.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-top">
+        <span class="hero-status">Open to work</span>
+        <span class="hero-eyebrow"><span class="hero-eyebrow">
+        Frontend Developer · Indonesia · Open to Remote
+        </span></span>
+      </div>
+      <h1 class="hero-name">Tania<br><em>Damayanti.</em></h1>
+      <div style="font-size:0.75rem;color:var(--accent);margin-bottom:8px;">
+        Crafting clean & modern web experiences
+</div>
+      <p class="hero-tagline">
+      Frontend Developer dengan fokus pada performa, clean code, dan user experience.
+      Berpengalaman membangun web app dan dashboard berbasis JavaScript dengan pendekatan efisien dan scalable.
+      <span style="display:block;margin-top:6px;">
+      Mampu mengubah kebutuhan bisnis menjadi solusi digital yang usable dan impactful.
+</span>
+</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">Lihat Proyek →</a>
+        <a href="files/CV_TANIA_DAMAYANTI_FRONT END DEVELOPER.pdf" download="CV_TANIA_DAMAYANTI_FRONT_END_DEVELOPER.pdf" class="btn-cv">
+  <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+    <path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  Unduh CV
+</a>
+        <a href="#contact" class="btn-ghost">Hubungi saya</a>
+      </div>
+    </div>
+
+    <!-- FOTO -->
+    <div class="hero-photo-wrap">
+      <div class="hero-photo">
+        <img src="IMG_9124+D.jpg" alt="Tania Damayanti">
+      </div>
+      <div class="hero-photo-socials">
+        <a href="https://github.com/taniadamya" target="_blank" class="photo-social" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="#9AADA3" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://linkedin.com/in/taniadamayanti" target="_blank" class="photo-social" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="#9AADA3" stroke-width="1.25" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="#9AADA3" stroke-width="1.25"/></svg>
+        </a>
+        <a href="mailto:damayantitania.mutu@gmail.com" class="photo-social" title="Email">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke="#9AADA3" stroke-width="1.25" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="hero-stats-wrap">
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Projects</div></div>
+      <div class="stat-item"><div class="stat-num">11+</div><div class="stat-label">Certifications</div></div>
+      <div class="stat-item"><div class="stat-num">3+</div><div class="stat-label">Years Learning</div></div>
+      <div class="stat-item"><div class="stat-num">HTML · CSS · JS</div><div class="stat-label">Core Stack</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-bg">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">About me</div>
+      <h2 class="section-title">Fokus pada <em>craft</em></h2>
+    </div>
+    <div class="about-grid fade-in">
+      <div class="about-text">
+        <p>Saya seorang <strong>Frontend Developer</strong> yang percaya bahwa kode yang rapi dan desain yang baik tidak bisa dipisahkan. Setiap detail — dari spacing, warna, hingga transisi — punya tujuan.</p>
+        <p>Saya menguasai <strong>HTML, CSS, dan JavaScript</strong> secara mendalam sebelum beralih ke framework, karena fondasi yang kuat adalah segalanya dalam dunia pengembangan web yang terus berubah.</p>
+        <p>Saya terus belajar dan membuktikan kemampuan lewat sertifikasi industri, sambil membangun proyek nyata yang bisa dilihat dan digunakan siapa saja.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">HTML5 &amp; Semantics</div><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div><div class="skill-pct">95%</div></div>
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">CSS3 · Grid · Flexbox</div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div><div class="skill-pct">90%</div></div>
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">JavaScript (Vanilla)</div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div><div class="skill-pct">82%</div></div>
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">Responsive Design</div><div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div><div class="skill-pct">93%</div></div>
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">Git &amp; Version Control</div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div><div class="skill-pct">78%</div></div>
+        <div class="skill-item"><div class="skill-left"><div class="skill-name">UI / UX Principles</div><div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div></div><div class="skill-pct">68%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">Tech stack</div>
+      <h2 class="section-title">Tools &amp; <em>Teknologi</em></h2>
+    </div>
+    <div class="tools-categories fade-in">
+
+      <!-- Core Languages -->
+      <div>
+        <div class="tool-category-title">Core Languages</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#E34F26;"></span>HTML5</span>
+          <span class="tool-badge"><span class="dot" style="background:#264de4;"></span>CSS3</span>
+          <span class="tool-badge"><span class="dot" style="background:#F7DF1E;"></span>JavaScript ES6+</span>
+          <span class="tool-badge"><span class="dot" style="background:#777BB4;"></span>PHP</span>
+          <span class="tool-badge"><span class="dot" style="background:#339933;"></span>Node.js (Basic)</span>
+        </div>
+      </div>
+
+      <!-- Frameworks & Libraries -->
+      <div>
+        <div class="tool-category-title">Frameworks &amp; Libraries</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#61DAFB;"></span>React.js</span>
+          <span class="tool-badge"><span class="dot" style="background:#38B2AC;"></span>Tailwind CSS</span>
+          <span class="tool-badge"><span class="dot" style="background:#CC6699;"></span>SASS / SCSS</span>
+          <span class="tool-badge"><span class="dot" style="background:#FF2D20;"></span>Laravel</span>
+        </div>
+      </div>
+
+      <!-- CSS & Styling -->
+      <div>
+        <div class="tool-category-title">CSS &amp; Styling</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#8FBB9E;"></span>CSS Grid</span>
+          <span class="tool-badge"><span class="dot" style="background:#8FBB9E;"></span>Flexbox</span>
+          <span class="tool-badge"><span class="dot" style="background:#8FBB9E;"></span>CSS Variables</span>
+          <span class="tool-badge"><span class="dot" style="background:#8FBB9E;"></span>CSS Animations</span>
+        </div>
+      </div>
+
+      <!-- Database -->
+      <div>
+        <div class="tool-category-title">Database</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#4479A1;"></span>MySQL</span>
+          <span class="tool-badge"><span class="dot" style="background:#FFCA28;"></span>Firebase</span>
+          <span class="tool-badge"><span class="dot" style="background:#F29111;"></span>XAMPP</span>
+        </div>
+      </div>
+
+      <!-- Analytics & Data Tools -->
+      <div>
+        <div class="tool-category-title">Analytics &amp; Data Tools</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#4479A1;"></span>SQL (MySQL)</span>
+          <span class="tool-badge"><span class="dot" style="background:#3776AB;"></span>Python</span>
+          <span class="tool-badge"><span class="dot" style="background:#217346;"></span>Microsoft Excel</span>
+          <span class="tool-badge"><span class="dot" style="background:#0F9D58;"></span>Google Sheets</span>
+        </div>
+      </div>
+
+      <!-- AI Tools & Prompt Engineering -->
+      <div>
+        <div class="tool-category-title">AI Tools &amp; Prompt Engineering</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#74AA9C;"></span>ChatGPT</span>
+          <span class="tool-badge"><span class="dot" style="background:#CC785C;"></span>AI-Assisted Coding</span>
+        </div>
+      </div>
+
+      <!-- Tools & Workflow -->
+      <div>
+        <div class="tool-category-title">Tools &amp; Workflow</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#F7DF1E;"></span>DOM Manipulation</span>
+          <span class="tool-badge"><span class="dot" style="background:#F7DF1E;"></span>Fetch API</span>
+          <span class="tool-badge"><span class="dot" style="background:#F7DF1E;"></span>LocalStorage</span>
+          <span class="tool-badge"><span class="dot" style="background:#F05032;"></span>Git</span>
+          <span class="tool-badge"><span class="dot" style="background:#6e7681;"></span>GitHub</span>
+          <span class="tool-badge"><span class="dot" style="background:#007ACC;"></span>VS Code</span>
+          <span class="tool-badge"><span class="dot" style="background:#F24E1E;"></span>Figma</span>
+          <span class="tool-badge"><span class="dot" style="background:#C9A96E;"></span>Chrome DevTools</span>
+          <span class="tool-badge"><span class="dot" style="background:#4EAA25;"></span>npm</span>
+        </div>
+      </div>
+
+      <!-- Deployment & Hosting -->
+      <div>
+        <div class="tool-category-title">Deployment &amp; Hosting</div>
+        <div class="tools-grid">
+          <span class="tool-badge"><span class="dot" style="background:#6e7681;"></span>Vercel</span>
+          <span class="tool-badge"><span class="dot" style="background:#00AD9F;"></span>Netlify</span>
+          <span class="tool-badge"><span class="dot" style="background:#6e7681;"></span>GitHub Pages</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-bg">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">Work experience</div>
+      <h2 class="section-title">Pengalaman <em>Kerja</em></h2>
+    </div>
+    <div class="exp-timeline">
+      
+      <div class="exp-item fade-in">
+        <div><div class="exp-year">2023</div><div class="exp-duration">2023 — 2026</div></div>
+        <div>
+          <div class="exp-badge">Academic</div>
+          <div class="exp-role">Teaching Assistant (Multiple Courses)</div>
+          <div class="exp-company">Universitas Amikom Yogyakarta</div>
+          <p class="exp-desc">Membimbing praktikum di bidang IT, membantu evaluasi tugas, serta mendukung pembelajaran pemrograman dan database untuk meningkatkan pemahaman mahasiswa.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Python</span>
+            <span class="exp-tag">HTML</span>
+            <span class="exp-tag">CSS</span>
+            <span class="exp-tag">JavaScript</span>
+            <span class="exp-tag">MySQL</span>
+            <span class="exp-tag">Firebase</span>
+            <span class="exp-tag">MQTT</span>
+            <span class="exp-tag">Arduino</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div><div class="exp-year">2023</div><div class="exp-duration">Juli 2023 - November 2024</div></div>
+        <div>
+          <div class="exp-badge">Freelance</div>
+          <div class="exp-role">Web Developer (Freelance)</div>
+          <div class="exp-company">Self-employed · Remote</div>
+          <p class="exp-desc">Mengembangkan website (landing page dan sistem sederhana) menggunakan HTML, CSS, JavaScript, dan PHP untuk memenuhi kebutuhan pengguna.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">HTML</span>
+            <span class="exp-tag">CSS</span>
+            <span class="exp-tag">JavaScript</span>
+            <span class="exp-tag">Tailwind</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div><div class="exp-year">2021</div><div class="exp-duration">Sep — Okt</div></div>
+        <div>
+          <div class="exp-badge">Full-time</div>
+          <div class="exp-role">Quality Control (QC) Staff</div>
+          <div class="exp-company">PT Rina Jaya</div>
+          <p class="exp-desc">Melakukan pengecekan kualitas produk dan pencatatan data untuk memastikan kesesuaian standar serta mendukung pelaporan yang akurat.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Microsoft Excel</span>
+            <span class="exp-tag">Quality Control</span>
+            <span class="exp-tag">Inspection</span>
+            <span class="exp-tag">Reporting</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div><div class="exp-year">2020</div><div class="exp-duration">Short Internship</div></div>
+        <div>
+          <div class="exp-badge">Internship</div>
+          <div class="exp-role">Administrative Intern (PKL)</div>
+          <div class="exp-company">PMI Sukoharjo</div>
+          <p class="exp-desc">Mengelola dan menginput data menggunakan Excel/Google Sheets, memastikan akurasi serta mendukung kelancaran operasional harian.</p>
+          <div class="exp-tags">
+            <span class="exp-tag">Microsoft Excel</span>
+            <span class="exp-tag">Microsoft Word</span>
+            <span class="exp-tag">Data Entry</span>
+            <span class="exp-tag">Documentation</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title">My <em>Projects</em></h2>
+      <p style="font-size:0.78rem;color:var(--text3);margin-top:0.65rem;">Klik kartu untuk melihat detail, tools, dan studi kasus</p>
+    </div>
+    <div class="projects-grid">
+  <div class="project-card fade-in" onclick="openProj(0)">
+    <div class="project-num-col">01</div>
+    <div>
+      <div class="project-tag">Web</div>
+      <h3 class="project-title">Laundry Management System</h3>
+      <p class="project-desc">
+        Mengurangi pencatatan manual hingga 80% dan mempercepat proses input data dari 5 menit menjadi 1 menit.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML5</span>
+        <span class="stack-tag">CSS3</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">LocalStorage</span>
+      </div>
+    </div>
+    <div class="project-links-col">
+      <span class="project-link" style="color:var(--accent);">Detail →</span>
+      <a href="#" class="project-link" onclick="event.stopPropagation()">View Live System</a>
+      <a href="https://github.com/taniadamya/Laundry-Management-System" target="_blank" class="project-link" onclick="event.stopPropagation()">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="project-card fade-in" onclick="openProj(1)">
+    <div class="project-num-col">02</div>
+    <div>
+      <div class="project-tag">Landing Page</div>
+      <h3 class="project-title">Camping Gear Rental System</h3>
+      <p class="project-desc">
+        Mengembangkan platform web rental alat camping dengan antarmuka modern dan responsif, yang meningkatkan kemudahan akses katalog serta pengalaman pengguna, sehingga berkontribusi pada peningkatan potensi penyewaan hingga 30% dan efisiensi proses booking.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML5</span>
+        <span class="stack-tag">CSS Grid</span>
+        <span class="stack-tag">Flexbox</span>
+        <span class="stack-tag">Tailwind CSS</span>
+      </div>
+    </div>
+    <div class="project-links-col">
+      <span class="project-link" style="color:var(--accent);">Detail →</span>
+      <a href="#" class="project-link" onclick="event.stopPropagation()">View Live System</a>
+      <a href="https://github.com/taniadamya/Camping-Gear-Rental-System" target="_blank" class="project-link" onclick="event.stopPropagation()">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="project-card fade-in" onclick="openProj(2)">
+    <div class="project-num-col">03</div>
+    <div>
+      <div class="project-tag">Dashboard</div>
+      <h3 class="project-title">IoT Smart Farming Dashboard</h3>
+      <p class="project-desc">
+        Mengembangkan dashboard smart farming berbasis IoT untuk monitoring kondisi tanah secara real-time, yang memungkinkan pengambilan keputusan berbasis data dan meningkatkan efisiensi penggunaan air hingga 25% melalui optimasi sistem irigasi.
+      <div class="project-stack">
+        <span class="stack-tag">HTML5</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">MQTT</span>
+        <span class="stack-tag">Firebase</span>
+      </div>
+    </div>
+    <div class="project-links-col">
+      <span class="project-link" style="color:var(--accent);">Detail →</span>
+      <a href="#" class="project-link" onclick="event.stopPropagation()">View Live System</a>
+      <a href="-" target="_blank" class="project-link" onclick="event.stopPropagation()">GitHub ↗</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" class="certs-bg">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">Credentials</div>
+      <h2 class="section-title">My <em>Certifications</em></h2>
+      <p style="font-size:0.78rem;color:var(--text3);margin-top:0.65rem;">Klik kartu untuk membuka sertifikat</p>
+    </div>
+
+    <div class="cert-grid">
+
+  <!-- 1 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Big Data & Predictive Analytics.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">01</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Big Data & Predictive Analytics</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 2 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Big data & Predictive Analytics Lanjut.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">02</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Big Data & Predictive Analytics Lanjut</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 3 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Big Data.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">03</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Big Data</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 4 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Mikrokontroler (1).pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">04</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Mikrokontroler</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 5 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Mikrokontroler.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">05</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Mikrokontroler</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 6 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Sistem Operasi (1).pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">06</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Sistem Operasi</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 7 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Sistem Operasi (2).pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">07</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Sistem Operasi</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 8 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Sistem Operasi (3).pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">08</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Sistem Operasi</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 9 -->
+  <a href="files/Sertifikat Asisten TANIA DAMAYANTI-Sistem Operasi (4).pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">09</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Asisten Praktikum Sistem Operasi</div><div class="cert-meta">Universitas Amikom Yogyakarta · 2026</div></div>
+  </a>
+
+  <!-- 10 -->
+  <a href="files/Author 2_1.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">10</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Author Jurnal IEEE</div><div class="cert-meta">Publikasi Ilmiah</div><div class="cert-meta">Universitas Amikom Purwokerto · 2025</div></div>
+  </a>
+
+  <!-- 11 -->
+  <a href="files/1571197876-Presenter.pdf.pdf" target="_blank" rel="noopener noreferrer" class="cert-card fade-in">
+    <div class="cert-visual"><div class="cert-num">11</div><div class="cert-arrow">↗</div><div class="cert-open-label">📄 Lihat PDF</div></div>
+    <div class="cert-info"><div class="cert-name">Presenter Seminar ICITISEE</div><div class="cert-meta">Presentasi Ilmiah</div><div class="cert-meta">Universitas Amikom Purwokerto · 2025</div></div>
+  </a>
+
+</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <div class="section-label">Get in touch</div>
+      <h2 class="section-title">Hubungi <em>Saya</em></h2>
+    </div>
+    <div class="contact-grid-wrap">
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="fade-in" style="padding:1.6rem;background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;">
+          <div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.7rem;">Tujuan Karir</div>
+          <p style="font-size:0.9rem;font-weight:300;color:var(--text2);line-height:1.75;">Mencari peluang sebagai <strong style="color:var(--text);font-weight:400;">Frontend Developer</strong> di lingkungan yang kolaboratif dan inovatif. Berkomitmen memberikan kontribusi nyata lewat kode yang bersih dan pengalaman pengguna yang bermakna.</p>
+        </div>
+        <div class="fade-in" style="padding:1.6rem;background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;">
+          <div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">Kontak</div>
+          <div style="display:flex;flex-direction:column;gap:0.85rem;">
+            <div style="display:flex;align-items:center;gap:0.8rem;"><div style="width:30px;height:30px;background:rgba(143,187,158,0.08);border:0.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M1.5 3.5h11v8h-11z" stroke="#8FBB9E" stroke-width="0.9" stroke-linejoin="round"/><path d="M1.5 3.5L7 8l5.5-4.5" stroke="#8FBB9E" stroke-width="0.9" stroke-linejoin="round"/></svg></div><div><div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.1rem;">Email</div><a href="mailto:niadamayanti.ly@gmail.com" style="font-size:0.875rem;color:var(--text);text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">niadamayanti.ly@gmail.com</a></div></div>
+            <div style="display:flex;align-items:center;gap:0.8rem;"><div style="width:30px;height:30px;background:rgba(143,187,158,0.08);border:0.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M5 1.5H3C2.17 1.5 1.5 2.17 1.5 3v0c0 5.25 4.25 9.5 9.5 9.5h0c.83 0 1.5-.67 1.5-1.5V9l-2.5-1L8.5 9.5C7.5 9 5 6.5 4.5 5.5L6 4.5 5 2z" stroke="#8FBB9E" stroke-width="0.9" stroke-linejoin="round"/></svg></div><div><div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.1rem;">No. HP / WhatsApp</div><span style="font-size:0.875rem;color:var(--text);">+62 82141206064</span></div></div>
+            <div style="display:flex;align-items:center;gap:0.8rem;"><div style="width:30px;height:30px;background:rgba(143,187,158,0.08);border:0.5px solid var(--border2);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 1.5C4.52 1.5 2.5 3.52 2.5 6c0 3.75 4.5 6.5 4.5 6.5S11.5 9.75 11.5 6c0-2.48-2.02-4.5-4.5-4.5z" stroke="#8FBB9E" stroke-width="0.9"/><circle cx="7" cy="6" r="1.25" stroke="#8FBB9E" stroke-width="0.9"/></svg></div><div><div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.1rem;">Domisili</div><span style="font-size:0.875rem;color:var(--text);">Sukoharjo, Jawa Tengah — Indonesia</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="fade-in" style="padding:1.6rem;background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;">
+          <div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;">Link Profil</div>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;">
+            <a href="https://github.com/taniadamya" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:3px;text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='var(--border2)';this.style.background='var(--surface)'" onmouseout="this.style.borderColor='';this.style.background='var(--bg2)'"><div style="display:flex;align-items:center;gap:0.75rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="#8FBB9E" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div style="font-size:0.85rem;color:var(--text);">GitHub</div><div style="font-size:0.72rem;color:var(--text3);">github.com/taniadamya</div></div></div><span style="color:var(--text3);font-size:0.78rem;">↗</span></a>
+
+            <a href="https://linkedin.com/in/taniadamayanti" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;background:var(--bg2);border:0.5px solid var(--border);border-radius:3px;text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='var(--border2)';this.style.background='var(--surface)'" onmouseout="this.style.borderColor='';this.style.background='var(--bg2)'"><div style="display:flex;align-items:center;gap:0.75rem;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" stroke="#8FBB9E" stroke-width="1.25" stroke-linejoin="round"/><circle cx="4" cy="4" r="2" stroke="#8FBB9E" stroke-width="1.25"/></svg><div><div style="font-size:0.85rem;color:var(--text);">LinkedIn</div><div style="font-size:0.72rem;color:var(--text3);">linkedin.com/in/taniadamayanti</div></div></div><span style="color:var(--text3);font-size:0.78rem;">↗</span></a>
+
+          </div>
+        </div>
+
+        <div class="fade-in" style="padding:1.6rem;background:rgba(143,187,158,0.06);border:0.5px solid var(--border2);border-radius:4px;">
+          <div style="display:flex;align-items:center;gap:0.65rem;margin-bottom:0.85rem;"><div style="width:9px;height:9px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;"></div><div style="font-size:0.875rem;color:var(--text);">Tersedia untuk peluang baru</div></div>
+          <div style="font-size:0.75rem;color:var(--text3);margin-bottom:1.1rem;">Freelance · Magang · Full-time</div>
+         <a href="files/CV_TANIA_DAMAYANTI_FRONT END DEVELOPER.pdf" download="CV_TANIA_DAMAYANTI_FRONT_END_DEVELOPER.pdf" style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.75rem 1.4rem;background:var(--accent);color:var(--bg);font-size:0.82rem;font-weight:500;text-decoration:none;border-radius:2px;transition:background 0.2s;" onmouseover="this.style.background='var(--accent2)'" onmouseout="this.style.background='var(--accent)'">
+  Unduh CV Saya
+</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 Tania Damayanti. Built with HTML, CSS &amp; JS.</div>
+  <div class="footer-socials">
+    <a href="https://github.com/taniadamya" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/taniadamayanti" target="_blank">LinkedIn</a>
+    <a href="mailto:niadamayanti.ly@gmail.com">Email</a>
+  </div>
+</footer>
+
+<!-- PROJECT PANEL -->
+<div id="proj-overlay" class="panel-overlay" onclick="closeProj()"></div>
+<div id="proj-panel" class="slide-panel">
+  <div class="panel-header">
+    <div><div id="proj-panel-tag" style="font-size:0.65rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem;"></div><div id="proj-panel-title" style="font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--text);line-height:1.2;"></div></div>
+    <button class="panel-close-btn" onclick="closeProj()">✕</button>
+  </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="tools" onclick="switchTab('tools')">Tools &amp; Teknologi</button>
+    <button class="tab-btn" data-tab="case" onclick="switchTab('case')">Studi Kasus</button>
+    <button class="tab-btn" data-tab="links" onclick="switchTab('links')">Link Pendukung</button>
+  </div>
+  <div class="panel-body">
+    <div id="tab-tools"><p style="font-size:0.78rem;color:var(--text3);margin-bottom:1.1rem;line-height:1.6;">Teknologi dan tools yang digunakan dalam project ini.</p><div id="proj-tools-list" style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1.25rem;"></div><div id="proj-tools-detail" style="display:flex;flex-direction:column;gap:0.65rem;"></div></div>
+    <div id="tab-case" style="display:none;"><div style="margin-bottom:1.4rem;"><div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.55rem;">Problem</div><p id="proj-problem-text" style="font-size:0.875rem;color:var(--text2);font-weight:300;line-height:1.75;"></p></div><div style="margin-bottom:1.4rem;"><div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.55rem;">Solusi</div><p id="proj-solution-text" style="font-size:0.875rem;color:var(--text2);font-weight:300;line-height:1.75;"></p></div><div><div style="font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.55rem;">Hasil / Impact</div><div id="proj-impact-list" style="display:flex;flex-direction:column;gap:0.4rem;"></div></div></div>
+    <div id="tab-links" style="display:none;"><p style="font-size:0.78rem;color:var(--text3);margin-bottom:1.1rem;line-height:1.6;">Link terkait project ini.</p><div id="proj-links-list" style="display:flex;flex-direction:column;gap:0.65rem;"></div></div>
+  </div>
+  <div class="panel-footer">
+    <a id="proj-live-link" href="#" target="_blank" class="panel-btn-primary">Live Demo ↗</a>
+    <a id="proj-gh-link" href="#" target="_blank" class="panel-btn-sec">GitHub ↗</a>
+    <button onclick="prevProj()" class="panel-btn-sec">←</button>
+    <button onclick="nextProj()" class="panel-btn-sec">→</button>
+  </div>
+  <div id="proj-counter" class="panel-counter"></div>
+</div>
+
+<script>
+/* FADE IN */
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),e.target.dataset.delay||0);});},{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach((el,i)=>{el.dataset.delay=(i%5)*70;obs.observe(el);});
+
+/* ── PANEL HELPERS ── */
+function openPanel(oid,pid){const o=document.getElementById(oid),p=document.getElementById(pid);o.style.display='block';requestAnimationFrame(()=>{o.style.opacity='1';p.style.transform='translateX(0)';});document.body.classList.add('panel-open');}
+function closePanel(oid,pid,sel){const o=document.getElementById(oid),p=document.getElementById(pid);o.style.opacity='0';p.style.transform='translateX(100%)';setTimeout(()=>{o.style.display='none';},380);document.body.classList.remove('panel-open');if(sel)document.querySelectorAll(sel).forEach(el=>{el.style.borderColor='';el.style.background='';});}
+
+const projects=[
+  {
+    tag:'Web App',
+    title:'Laundry Management System',
+    liveLink:'#',
+    ghLink:'https://github.com/taniadamya/Laundry-Management-System',
+    tools:[
+      {name:'HTML5',desc:'Struktur utama halaman web'},
+      {name:'CSS3',desc:'Styling, layout (Flexbox, Grid), animasi'},
+      {name:'JavaScript',desc:'Interaktivitas & logic aplikasi'},
+      {name:'LocalStorage',desc:'Menyimpan data user tanpa database'}
+    ],
+    problem:'Pencatatan laundry masih manual (buku / nota), data mudah hilang & sulit tracking status cucian, owner kesulitan melihat laporan transaksi.',
+    solution:'Mengembangkan aplikasi berbasis web menggunakan pendekatan client-side application dengan JavaScript dan Web Storage API (LocalStorage) untuk menggantikan proses pencatatan manual.',
+    impact:[
+      'Proses pencatatan jadi lebih cepat & rapi',
+      'Mengurangi kesalahan input manual',
+      'Tracking laundry jadi real-time & jelas',
+      'Efisiensi operasional meningkat'
+    ],
+    links:[
+      {label:'Live Demo',url:'#',desc:'Coba langsung aplikasinya'},
+      {label:'Repository GitHub',url:'https://github.com/taniadamya/Laundry-Management-System',desc:'Kode sumber lengkap'}
+    ]
+  },
+
+  {
+    tag:'Landing Page',
+    title:'Camping Gear Rental System',
+    liveLink:'#',
+    ghLink:'https://github.com/taniadamya/Camping-Gear-Rental-System',
+    tools:[
+      {name:'HTML5',desc:'Struktur halaman (navbar, katalog, testimonial)'},
+      {name:'CSS3',desc:'Styling tampilan agar menarik & responsive'},
+      {name:'JavaScript',desc:'Interaksi user (navigasi, tombol, dll)'},
+      {name:'Tailwind CSS',desc:'Mempercepat styling dan membuat desain modern'},
+      {name:'Figma',desc:'Mendesain UI sebelum development'},
+      {name:'Font Awesome',desc:'Icon (cart, user, search, dll)'}
+    ],
+    problem:'Penyewaan alat camping masih manual (chat / datang langsung), tidak ada katalog produk yang jelas, user kesulitan mengetahui harga dan ketersediaan barang.',
+    solution:'Mengembangkan website Partner Outdoor sebagai platform digital penyewaan alat camping.',
+    impact:[
+      'Meningkatkan efisiensi proses penyewaan',
+      'Akses informasi produk lebih cepat',
+      'User experience lebih baik',
+      'Potensi peningkatan penjualan'
+    ],
+    links:[
+      {label:'Live Demo',url:'#',desc:'Lihat halaman live'},
+      {label:'Repository GitHub',url:'https://github.com/taniadamya/Camping-Gear-Rental-System',desc:'Source code'}
+    ]
+  },
+
+  {
+    tag:'Dashboard',
+    title:'IoT Smart Farming Dashboard',
+    liveLink:'#',
+    ghLink:'-',
+    tools:[
+      {name:'Python',desc:'Mengolah data sensor'},
+      {name:'JavaScript',desc:'Dashboard interaktif'},
+      {name:'Node.js',desc:'Backend system'},
+      {name:'MQTT',desc:'Komunikasi IoT'},
+      {name:'Firebase',desc:'Realtime database'}
+    ],
+    problem:'Kurangnya monitoring kondisi pertanian secara real-time.',
+    solution:'Membangun dashboard IoT berbasis web untuk monitoring data sensor.',
+    impact:[
+      'Monitoring real-time',
+      'Efisiensi penyiraman',
+      'Pengambilan keputusan lebih akurat'
+    ],
+    links:[
+      {label:'Live Demo',url:'#',desc:'Coba dashboard'},
+      {label:'Repository GitHub',url:'-',desc:'Source code'}
+    ]
+  }
+];
+
+function renderProj(idx){
+  const p=projects[idx];
+  document.getElementById('proj-panel-tag').textContent=p.tag;
+  document.getElementById('proj-panel-title').textContent=p.title;
+  document.getElementById('proj-live-link').href=p.liveLink;
+  document.getElementById('proj-gh-link').href=p.ghLink;
+  document.getElementById('proj-counter').textContent=(idx+1)+' / '+projects.length;
+  document.getElementById('proj-tools-list').innerHTML=p.tools.map(t=>`<span style="padding:0.28rem 0.7rem;background:rgba(143,187,158,0.1);border:0.5px solid rgba(143,187,158,0.22);border-radius:2px;font-size:0.76rem;color:var(--accent);">${t.name}</span>`).join('');
+  document.getElementById('proj-tools-detail').innerHTML=p.tools.map(t=>`<div style="padding:0.8rem 1rem;background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;display:flex;align-items:flex-start;gap:0.75rem;"><div style="width:5px;height:5px;background:var(--accent);border-radius:50%;margin-top:0.45rem;flex-shrink:0;"></div><div><div style="font-size:0.85rem;color:var(--text);margin-bottom:0.12rem;">${t.name}</div><div style="font-size:0.78rem;color:var(--text3);font-weight:300;">${t.desc}</div></div></div>`).join('');
+  document.getElementById('proj-problem-text').textContent=p.problem;
+  document.getElementById('proj-solution-text').textContent=p.solution;
+  document.getElementById('proj-impact-list').innerHTML=p.impact.map(i=>`<div style="display:flex;align-items:flex-start;gap:0.65rem;padding:0.5rem 0;border-bottom:0.5px solid var(--border);"><span style="color:var(--accent);font-size:0.82rem;">✓</span><span style="font-size:0.85rem;color:var(--text2);font-weight:300;">${i}</span></div>`).join('');
+  document.getElementById('proj-links-list').innerHTML=p.links.map(l=>`<a href="${l.url}" target="_blank" style="display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;background:var(--bg3);border:0.5px solid var(--border);border-radius:4px;text-decoration:none;transition:border-color 0.2s,background 0.2s;" onmouseover="this.style.borderColor='var(--border2)';this.style.background='var(--surface)'" onmouseout="this.style.borderColor='';this.style.background='var(--bg3)'"><div><div style="font-size:0.85rem;color:var(--text);">${l.label}</div><div style="font-size:0.72rem;color:var(--text3);margin-top:0.1rem;">${l.desc}</div></div><span style="color:var(--accent);">↗</span></a>`).join('');
+  document.querySelectorAll('.project-card').forEach((el,i)=>{el.style.background=i===idx?'var(--bg3)':'';});
+  switchTab(currentTab);
+}
+function switchTab(tab){
+  currentTab=tab;
+  ['tools','case','links'].forEach(t=>{document.getElementById('tab-'+t).style.display=t===tab?'block':'none';});
+  document.querySelectorAll('.tab-btn').forEach(btn=>{const a=btn.dataset.tab===tab;btn.style.color=a?'var(--accent)':'var(--text3)';btn.style.borderBottomColor=a?'var(--accent)':'transparent';btn.classList.toggle('active',a);});
+}
+function openProj(idx){currentProj=idx;currentTab='tools';renderProj(idx);openPanel('proj-overlay','proj-panel');}
+function closeProj(){closePanel('proj-overlay','proj-panel','.project-card');}
+function nextProj(){currentProj=(currentProj+1)%projects.length;renderProj(currentProj);}
+function prevProj(){currentProj=(currentProj-1+projects.length)%projects.length;renderProj(currentProj);}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeProj();
+});
+</script>
+</body>
+</html>
